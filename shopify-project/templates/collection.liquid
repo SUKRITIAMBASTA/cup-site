@@ -1,0 +1,15 @@
+<div style="max-width: 1200px; margin: 4rem auto; padding: 2rem;">
+  <h1 style="text-align: center; margin-bottom: 3rem; color: var(--text-dark);">{{ collection.title }}</h1>
+  <div class="product-grid">
+    {% for product in collection.products %}
+      <div class="product-card">
+        <a href="{{ product.url }}">
+          {% if product.featured_image %}<img class="product-image" src="{{ product.featured_image | img_url: '500x500', crop: 'center' }}" alt="{{ product.title | escape }}">{% else %}<img class="product-image" src="{{ 'pastel_pink_mug.png' | asset_url }}" alt="{{ product.title | escape }}">{% endif %}
+          <div class="product-info"><h3 class="product-title">{{ product.title }}</h3><div class="product-price">{{ product.price | money }}</div></div>
+        </a>
+      </div>
+    {% else %}
+      <p style="grid-column: 1 / -1; text-align: center; color: var(--text-light);">There are no products in this collection yet.</p>
+    {% endfor %}
+  </div>
+</div>

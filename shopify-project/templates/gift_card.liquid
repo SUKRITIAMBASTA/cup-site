@@ -1,0 +1,16 @@
+<div style="max-width: 600px; margin: 6rem auto; padding: 3rem; text-align: center; background: var(--white); border-radius: 30px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);">
+  <h1 style="color: var(--text-dark); margin-bottom: 1rem;">Here is your gift card!</h1>
+  <p style="color: var(--text-light); margin-bottom: 2rem;">Use this code at checkout to redeem {{ gift_card.initial_value | money }}</p>
+  
+  <div style="background-color: var(--pastel-pink); border: 2px dashed var(--accent); padding: 2rem; border-radius: 15px; margin-bottom: 3rem;">
+    <h2 style="font-family: monospace; font-size: 2rem; letter-spacing: 4px; color: var(--accent); margin: 0;">{{ gift_card.code | format_code }}</h2>
+  </div>
+  
+  {% if gift_card.pass_url %}
+    <a href="{{ gift_card.pass_url }}" style="display: block; margin-bottom: 1.5rem;">
+      <img src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}" alt="Add to Apple Wallet" style="height: 40px;">
+    </a>
+  {% endif %}
+  
+  <a href="{{ shop.url }}" class="btn">Start Shopping</a>
+</div>

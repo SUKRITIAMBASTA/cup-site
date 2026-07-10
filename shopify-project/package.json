@@ -1,0 +1,15 @@
+{
+  "name": "pastel-cups-theme",
+  "version": "1.0.0",
+  "description": "A minimal Shopify theme for selling pastel cups.",
+  "scripts": {
+    "dev": "shopify theme dev",
+    "build": "shopify theme push"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@shopify/cli": "^3.0.0",
+    "@shopify/theme": "^3.0.0"
+  }
+}

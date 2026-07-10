@@ -1,0 +1,53 @@
+<div class="hero-section">
+  <h1 class="hero-title">{{ section.settings.heading | default: "Welcome to Pastel Cups" }}</h1>
+  <p class="hero-subtitle">Discover our delightful collection of pastel mugs and cups.</p>
+  <a href="/collections/all" class="btn">Shop Now</a>
+</div>
+<div class="product-grid">
+  {% assign collection = collections[section.settings.collection] %}
+  {% for product in collection.products limit: 4 %}
+    <div class="product-card">
+      <a href="{{ product.url }}">
+        {% if product.featured_image %}
+          <img class="product-image" src="{{ product.featured_image | img_url: '500x500', crop: 'center' }}" alt="{{ product.title | escape }}">
+        {% else %}
+          <img class="product-image" src="{{ 'pastel_pink_mug.png' | asset_url }}" alt="Pastel Mug">
+        {% endif %}
+        <div class="product-info">
+          <h3 class="product-title">{{ product.title }}</h3>
+          <div class="product-price">{{ product.price | money }}</div>
+          
+          <form method="post" action="/cart/add" style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+            <input type="hidden" name="id" value="{{ product.variants.first.id }}" />
+            <button type="submit" class="btn" style="flex: 2; padding: 0.5rem;">Add to Cart</button>
+            <button type="button" class="btn btn-wishlist" style="flex: 1; padding: 0.5rem; background-color: var(--pastel-blue); color: #1e40af; border: none;" data-product-handle="{{ product.handle }}" data-product-title="{{ product.title | escape }}" data-product-price="{{ product.price | money }}" data-product-image="{% if product.featured_image %}{{ product.featured_image | img_url: '500x500' }}{% else %}{{ 'pastel_pink_mug.png' | asset_url }}{% endif %}">
+              ♡
+            </button>
+          </form>
+        </div>
+      </a>
+    </div>
+  {% else %}
+    {% assign placeholder_images = "pastel_pink_mug.png,pastel_mint_cup.png,pastel_lavender_mug.png,pastel_pink_mug.png" | split: "," %}
+    {% assign placeholder_titles = "Pink Ceramic Mug,Mint Green Tea Cup,Lavender Latte Mug,Rose Travel Cup" | split: "," %}
+    {% for i in (0..3) %}
+      <div class="product-card">
+        <img class="product-image" src="{{ placeholder_images[i] | asset_url }}" alt="{{ placeholder_titles[i] }}">
+        <div class="product-info">
+          <h3 class="product-title">{{ placeholder_titles[i] }}</h3>
+          <div class="product-price">$15.00</div>
+          
+          <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+            <button type="button" class="btn" style="flex: 2; padding: 0.5rem;" onclick="this.innerText='Coming Soon'; this.style.backgroundColor='var(--text-light)';">Add to Cart</button>
+            <button type="button" class="btn btn-wishlist" style="flex: 1; padding: 0.5rem; background-color: var(--pastel-blue); color: #1e40af; border: none;" data-product-handle="demo-{{ i }}" data-product-title="{{ placeholder_titles[i] }}" data-product-price="$15.00" data-product-image="{{ placeholder_images[i] | asset_url }}">
+              ♡
+            </button>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% endfor %}
+</div>
+{% schema %}
+{ "name": "Featured Products", "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Welcome to Pastel Cups" }, { "type": "collection", "id": "collection", "label": "Collection to feature" } ], "presets": [ { "name": "Featured Products", "category": "Products" } ] }
+{% endschema %}

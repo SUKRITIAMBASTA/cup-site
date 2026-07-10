@@ -1,0 +1,26 @@
+<div style="max-width: 800px; margin: 4rem auto; padding: 2rem; background: var(--white); border-radius: 20px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);">
+  <h1 style="text-align: center; margin-bottom: 2rem;">Your Cart</h1>
+  {% if cart.item_count > 0 %}
+    <form action="/cart" method="post" novalidate>
+      <table style="width: 100%; border-collapse: collapse; margin-bottom: 2rem;">
+        <thead style="border-bottom: 1px solid #e2e8f0;"><tr><th style="padding: 1rem; text-align: left;">Product</th><th style="padding: 1rem; text-align: center;">Price</th><th style="padding: 1rem; text-align: center;">Quantity</th><th style="padding: 1rem; text-align: right;">Total</th></tr></thead>
+        <tbody>
+          {% for item in cart.items %}
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+              <td style="padding: 1rem;"><div style="display: flex; align-items: center; gap: 1rem;"><img src="{{ item | img_url: '100x100' }}" alt="{{ item.title | escape }}" style="border-radius: 8px;"><div><a href="{{ item.url }}" style="font-weight: 600;">{{ item.product.title }}</a><br><a href="/cart/change?line={{ forloop.index }}&amp;quantity=0" style="font-size: 0.875rem; color: #ef4444;">Remove</a></div></div></td>
+              <td style="padding: 1rem; text-align: center;">{{ item.price | money }}</td>
+              <td style="padding: 1rem; text-align: center;"><input type="number" name="updates[]" id="updates_{{ item.key }}" value="{{ item.quantity }}" min="0" style="width: 60px; text-align: center; padding: 0.5rem; border: 1px solid #e2e8f0; border-radius: 4px;"></td>
+              <td style="padding: 1rem; text-align: right; font-weight: 600;">{{ item.line_price | money }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #f1f5f9; padding-top: 2rem;">
+        <div><button type="submit" name="update" class="btn" style="background-color: var(--text-light);">Update Cart</button></div>
+        <div style="text-align: right;"><h3 style="margin-bottom: 1rem;">Subtotal: {{ cart.total_price | money }}</h3><button type="submit" name="checkout" class="btn">Checkout</button></div>
+      </div>
+    </form>
+  {% else %}
+    <div style="text-align: center; padding: 2rem 0;"><p style="margin-bottom: 2rem;">Your cart is currently empty.</p><a href="/collections/all" class="btn">Continue Shopping</a></div>
+  {% endif %}
+</div>

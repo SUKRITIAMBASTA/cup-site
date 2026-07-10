@@ -1,0 +1,26 @@
+<div style="max-width: 1200px; margin: 2rem auto; padding: 2rem; display: flex; gap: 4rem; flex-wrap: wrap;">
+  <div style="flex: 1; min-width: 300px;">
+    <img src="{{ product.featured_image | img_url: '800x800' }}" alt="{{ product.title | escape }}" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);">
+  </div>
+  <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; justify-content: center;">
+    <h1 style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--text-dark);">{{ product.title }}</h1>
+    <div style="font-size: 1.5rem; color: var(--text-light); margin-bottom: 2rem;">{{ product.price | money }}</div>
+    <div style="color: var(--text-dark); margin-bottom: 2rem; line-height: 1.8;">{{ product.description }}</div>
+    <form action="/cart/add" method="post" enctype="multipart/form-data" id="AddToCartForm" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+      <select name="id" id="productSelect" style="padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1; flex: 1;">
+        {% for variant in product.variants %}
+          {% if variant.available %}
+            <option value="{{ variant.id }}">{{ variant.title }} - {{ variant.price | money_with_currency }}</option>
+          {% else %}
+            <option disabled="disabled">{{ variant.title }} - sold out</option>
+          {% endif %}
+        {% endfor %}
+      </select>
+      <input type="number" id="Quantity" name="quantity" value="1" min="1" style="width: 80px; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1; text-align: center;">
+      <button type="submit" name="add" id="AddToCart" class="btn" style="flex: 2;">Add to cart</button>
+      <button type="button" class="btn btn-wishlist" style="flex: 1; background-color: var(--pastel-blue); color: #1e40af; border: none; font-size: 1.25rem;" data-product-handle="{{ product.handle }}" data-product-title="{{ product.title | escape }}" data-product-price="{{ product.price | money }}" data-product-image="{% if product.featured_image %}{{ product.featured_image | img_url: '500x500' }}{% else %}{{ 'pastel_pink_mug.png' | asset_url }}{% endif %}">
+        ♡ Save
+      </button>
+    </form>
+  </div>
+</div>

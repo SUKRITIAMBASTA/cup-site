@@ -1,0 +1,42 @@
+<div style="max-width: 800px; margin: 4rem auto; padding: 2rem; background: var(--white); border-radius: 20px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);">
+  <h1 style="text-align: center; margin-bottom: 2rem; color: var(--text-dark);">{{ page.title | default: 'Contact Us' }}</h1>
+  
+  <div style="line-height: 1.8; color: var(--text-dark); margin-bottom: 2rem; text-align: center;">
+    {{ page.content }}
+  </div>
+
+  {% form 'contact' %}
+    {% if form.posted_successfully? %}
+      <div style="background-color: var(--pastel-green); color: #166534; padding: 1rem; border-radius: 8px; margin-bottom: 2rem; text-align: center;">
+        Thanks for reaching out! We'll get back to you as soon as possible.
+      </div>
+    {% endif %}
+
+    {{ form.errors | default_errors }}
+    
+    <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+      <div style="flex: 1;">
+        <label for="ContactFormName" style="display: block; margin-bottom: 0.5rem; color: var(--text-dark);">Name</label>
+        <input type="text" id="ContactFormName" name="contact[name]" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1;">
+      </div>
+      <div style="flex: 1;">
+        <label for="ContactFormEmail" style="display: block; margin-bottom: 0.5rem; color: var(--text-dark);">Email</label>
+        <input type="email" id="ContactFormEmail" name="contact[email]" required style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1;">
+      </div>
+    </div>
+    
+    <div style="margin-bottom: 1.5rem;">
+      <label for="ContactFormPhone" style="display: block; margin-bottom: 0.5rem; color: var(--text-dark);">Phone Number</label>
+      <input type="tel" id="ContactFormPhone" name="contact[phone]" style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1;">
+    </div>
+    
+    <div style="margin-bottom: 2rem;">
+      <label for="ContactFormMessage" style="display: block; margin-bottom: 0.5rem; color: var(--text-dark);">Message</label>
+      <textarea rows="5" id="ContactFormMessage" name="contact[body]" required style="width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #cbd5e1; resize: vertical;"></textarea>
+    </div>
+    
+    <div style="text-align: center;">
+      <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+    </div>
+  {% endform %}
+</div>
